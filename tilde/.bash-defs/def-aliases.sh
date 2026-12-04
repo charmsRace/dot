@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 
+alias killnode='cmd.exe /c "taskkill /F /IM node.exe"'
+
 # J
 alias j='~/j/J9.6/bin/jconsole.exe'
+jx() { echo "echo ($1)" | j; }
+# jx-rev2() { echo "echo ($1) 'REVELATOR'" | j; }
+jx-rev() { echo "echo (($1) 'REVELATOR')" | j; }
 
 # shortcuts to quickly edit configuration files
 alias .edit-bashrc="vim ${D_HOME}/.bashrc"
@@ -75,6 +80,9 @@ alias .code-revelator="code ${D_REVELATOR}/.vscode/REVELATOR.code-workspace"
 alias .godot-revelator="start ${D_REVELATOR}/project.godot"
 alias .revelator=".cd-revelator && .code-revelator && .godot-revelator"
 
+alias godot="${D_HOME}/godot/Godot_v4.6.3-stable_mono_win64/Godot_v4.6.3-stable_mono_win64.exe"
+alias meow="godot --headless -s ./cards/run_me.gd"
+
 alias .cd-aletheia="cd ${D_ALETHEIA}"
 alias .open-aletheia="start ${D_ALETHEIA}"
 alias .code-aletheia="code ${D_ALETHEIA}/.vscode/aletheia.code-workspace"
@@ -92,8 +100,10 @@ alias .dc="git dcode"
 # alias .cp-vs="cp -r ${D_VS}/{css,snippets,{keybindings,settings}.json} ${D_SOURCE}/.vs"
 
 alias .ssh-start="eval \"$(ssh-agent -s)\""
-alias .ssh-github=".ssh-start && ssh-add ${D_SSH}/github" # TODO: ?
-alias .ssh-k=".ssh-start && ssh-add ${D_SSH}/?????" # TODO: ?
+# alias .ssh-example=".ssh-start && ssh-add ${SSH}/example"
+# alias .ssh-github=".ssh-start && ssh-add ${D_SSH}/github"
+
+# TODO: move to private
 
 alias .start-ahk=".run-if-exists ${D_AHK}/run.sh"
 alias .kill-ahk="WMIC PROCESS where \"Name='AutoHotkey.exe'\" CALL Terminate"
